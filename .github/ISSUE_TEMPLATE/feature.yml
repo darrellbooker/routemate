@@ -1,0 +1,24 @@
+name: Feature (user story)
+description: A user story we plan to build, with acceptance criteria.
+labels: ["mvp"]
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: User story
+      placeholder: As a commuter, I want to ..., so that ...
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance criteria
+      description: Checkable statements. Copilot and the cloud agent build to these.
+      placeholder: |
+        - [ ] Given ..., when ..., then ...
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes, links, design references

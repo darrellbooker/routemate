@@ -1,0 +1,17 @@
+# Local Postgres for running RouteMate on your own machine (needs Docker Desktop).
+#   docker compose up -d db
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: routemate
+      POSTGRES_PASSWORD: routemate
+      POSTGRES_DB: routemate
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

@@ -1,0 +1,14 @@
+{
+  "name": "RouteMate",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "forwardPorts": [3000],
+  "portsAttributes": { "3000": { "label": "RouteMate", "onAutoForward": "openBrowser" } },
+  "postCreateCommand": "npm ci && npm run db:setup && (npm install -g @github/copilot || true)",
+  "customizations": {
+    "vscode": {
+      "extensions": ["GitHub.copilot", "GitHub.copilot-chat"]
+    }
+  }
+}

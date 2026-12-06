@@ -1,0 +1,105 @@
+/* Tokens mirror DESIGN.md. High contrast for bright sunlight, large tap targets. */
+:root {
+  --bg: #0b0f0c;
+  --surface: #151b17;
+  --surface-2: #1e2620;
+  --text: #f5f5f0;
+  --muted: #a9b3ab;
+  --green: #009b3a;
+  --gold: #fed100;
+  --danger: #ff6b5b;
+  --radius: 14px;
+  --tap: 52px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+a { color: var(--gold); }
+
+.container { max-width: 720px; margin: 0 auto; padding: 0 20px 48px; }
+
+.site-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 20px; max-width: 720px; margin: 0 auto;
+}
+.logo { font-weight: 800; font-size: 26px; color: var(--text); text-decoration: none; letter-spacing: -0.5px; }
+.logo span { color: var(--gold); }
+
+.sample-banner {
+  background: var(--gold); color: #111; font-weight: 700;
+  text-align: center; padding: 8px 16px; font-size: 15px;
+}
+
+h1 { font-size: 32px; line-height: 1.15; margin: 24px 0 8px; }
+h2 { font-size: 22px; margin: 28px 0 12px; }
+.lead { color: var(--muted); margin: 0 0 24px; }
+
+.card {
+  background: var(--surface); border-radius: var(--radius);
+  padding: 18px; margin-bottom: 14px; border: 1px solid var(--surface-2);
+}
+a.card { display: block; color: var(--text); text-decoration: none; }
+a.card:hover, a.card:focus-visible { border-color: var(--green); outline: none; }
+
+.field { display: block; margin-bottom: 16px; }
+.field span { display: block; font-weight: 700; margin-bottom: 6px; }
+select, input[type="text"] {
+  width: 100%; min-height: var(--tap); font-size: 18px; padding: 0 14px;
+  border-radius: 10px; border: 2px solid var(--surface-2);
+  background: var(--surface-2); color: var(--text);
+}
+select:focus, input:focus { border-color: var(--gold); outline: none; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: var(--tap); padding: 0 22px; border-radius: 999px; border: 0;
+  background: var(--green); color: #fff; font-size: 18px; font-weight: 800; cursor: pointer;
+  text-decoration: none;
+}
+.btn.block { width: 100%; }
+.btn.secondary { background: var(--surface-2); color: var(--text); }
+
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.meta { color: var(--muted); font-size: 16px; }
+.fare { color: var(--gold); font-weight: 800; font-size: 20px; }
+
+.pill {
+  display: inline-block; padding: 3px 10px; border-radius: 999px;
+  font-size: 14px; font-weight: 700; background: var(--surface-2);
+}
+.pill.RUNNING { background: var(--green); color: #fff; }
+.pill.DELAYED { background: var(--gold); color: #111; }
+.pill.FULL { background: var(--danger); color: #111; }
+
+.stops { list-style: none; padding: 0; margin: 0; counter-reset: stop; }
+.stops li {
+  position: relative; padding: 10px 0 10px 40px; border-left: 3px solid var(--surface-2); margin-left: 12px;
+}
+.stops li::before {
+  counter-increment: stop; content: counter(stop);
+  position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--surface-2); color: var(--text); font-size: 14px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+}
+.stops li.on { font-weight: 800; }
+.stops li.on::before { background: var(--gold); color: #111; }
+
+.status-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+.status-options label {
+  display: flex; align-items: center; justify-content: center; min-height: var(--tap);
+  position: relative; border-radius: 12px; background: var(--surface-2); font-weight: 800; cursor: pointer;
+}
+.status-options input { position: absolute; opacity: 0; }
+.status-options input:checked + span { color: var(--gold); }
+.status-options label:has(input:checked) { outline: 3px solid var(--gold); }
+
+.empty { text-align: center; padding: 32px 16px; color: var(--muted); }

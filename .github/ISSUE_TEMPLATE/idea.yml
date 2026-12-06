@@ -1,0 +1,23 @@
+name: Idea (parking lot)
+description: Park a good idea without derailing the build. We revisit these after the MVP.
+labels: ["idea"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      placeholder: What if RouteMate could ...
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters
+  - type: dropdown
+    id: when
+    attributes:
+      label: When
+      options:
+        - After the hackathon
+        - If we finish early
+        - Enterprise version
