@@ -1,8 +1,9 @@
 import Link from "next/link";
+import { desc } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { findRoutes } from "@/lib/search";
 import { formatFareRange } from "@/lib/fares";
-import { MODE_LABEL } from "@/lib/reports";
+import { MODE_LABEL, STATUS_LABEL, timeAgo } from "@/lib/reports";
 
 export const dynamic = "force-dynamic";
 
@@ -13,7 +14,12 @@ export default async function RoutesPage({ searchParams }: Props) {
 
   const [places, routes] = await Promise.all([
     db.select().from(schema.places),
-    db.query.routes.findMany({ with: { stops: { columns: { placeId: true, order: true } } } }),
+    db.query.routes.findMany({
+      with: {
+        stops: { columns: { placeId: true, order: true } },
+        reports: { orderBy: [desc(schema.reports.createdAt)], limit: 1 },
+      },
+    }),
   ]);
 
   const placeName = (id: string) => places.find((p) => p.id === id)?.name ?? id;
@@ -34,8 +40,9 @@ export default async function RoutesPage({ searchParams }: Props) {
 
       {matches.map((m) => {
         const route = routes.find((r) => r.id === m.routeId)!;
+        const latest = route.reports[0];
         return (
-          <div key={route.id} className="card">
+          <Link key={route.id} href={`/routes/${route.id}?from=${from}&to=${to}`} className="card">
             <div className="row" style={{ justifyContent: "space-between" }}>
               <strong>{route.name}</strong>
               <span className="pill">{MODE_LABEL[route.mode]}</span>
@@ -44,7 +51,17 @@ export default async function RoutesPage({ searchParams }: Props) {
               <span className="fare">{formatFareRange(route.fareMin, route.fareMax)}</span>
               <span className="meta">{m.stopsBetween} {m.stopsBetween === 1 ? "stop" : "stops"}</span>
             </div>
-          </div>
+            <div className="row meta" style={{ marginTop: 8 }}>
+              {latest ? (
+                <>
+                  <span className={`pill ${latest.status}`}>{STATUS_LABEL[latest.status]}</span>
+                  <span>updated {timeAgo(latest.createdAt)}</span>
+                </>
+              ) : (
+                <span>No crowd updates yet</span>
+              )}
+            </div>
+          </Link>
         );
       })}
     </>

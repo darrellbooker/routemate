@@ -3,18 +3,19 @@
 _Read this first when you pick up the work on a new machine or in a new session._
 
 ## Current state
-- #1 route search works: pick From and To on the home page and see matching routes, most direct first.
-- Search logic lives in `src/lib/search.ts` with tests in `src/lib/search.test.ts`. `npm test` passes.
-- Result cards are not clickable yet; that comes with #2.
+- MVP is complete: search (#1), route detail (#2), crowd reports (#3), sample banner (#4).
+- `npm test`, `npm run typecheck` and `npm run build` all pass.
+- Copilot cloud agent is working on #6 (recent routes) in its own pull request.
 
 ## Next three steps
-1. Build #2 route detail: ordered stops with the rider's trip highlighted. Make result cards link to it.
-2. Build #3 crowd reports on the detail page, and show the latest status on result cards.
-3. Add the #4 sample data banner to the layout.
+1. Review the cloud agent's pull request for #6 and test it in the browser.
+2. Write the fare helper tests for #5 (`src/lib/fares.ts`).
+3. Rehearse the 3-minute demo: search Liguanea to Papine, open Half Way Tree to Papine, post a Delayed report.
 
 ## Gotchas
+- Run `npm run db:setup` after pulling if the database is empty or the schema changed.
+- The seed script wipes and rebuilds all data. Do not run it against anything real.
 - `.env` is not in git. Copy `.env.example` on a new machine.
-- The seed script wipes and rebuilds all data.
 
 ## How to resume
 ```
