@@ -102,4 +102,13 @@ select:focus, input:focus { border-color: var(--gold); outline: none; }
 .status-options input:checked + span { color: var(--gold); }
 .status-options label:has(input:checked) { outline: 3px solid var(--gold); }
 
+.card-title { margin: 0; }
+.recent-trips { list-style: none; padding: 0; margin: 12px 0 0; }
+.recent-trips a {
+  display: flex; align-items: center; min-height: var(--tap); padding: 0 14px; margin-top: 8px;
+  border-radius: 10px; background: var(--surface-2); color: var(--text); font-weight: 700; text-decoration: none;
+}
+.recent-trips a:hover, .recent-trips a:focus-visible { outline: 3px solid var(--gold); }
+.btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
 .empty { text-align: center; padding: 32px 16px; color: var(--muted); }

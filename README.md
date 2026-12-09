@@ -9,6 +9,7 @@ Find route taxi and bus options around Kingston, see the stops and typical fares
 - Route detail with ordered stops and your trip highlighted (#2)
 - Crowd status reports: Running, Delayed, Full (#3)
 - Sample data banner on every page (#4)
+- Recent trips: your last three searches on the home screen, saved on this device only (#6)
 
 ## Stack
 Next.js (App Router) + TypeScript · Postgres + Drizzle ORM · Vitest · Docker · GitHub Actions
