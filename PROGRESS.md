@@ -10,9 +10,10 @@ _Updated by the team and by Copilot after every task._
 - [x] #2 Route detail with ordered stops
 - [x] #3 Crowd status reports
 - [x] #4 Sample data banner
+- [x] #6 Recent trips on the home screen
 
 ## In progress
-- [ ] #6 Recent routes on the home screen (assigned to Copilot cloud agent)
+- Nothing in progress.
 
 ## Up next
 - [ ] #5 Unit tests for the fare range helper

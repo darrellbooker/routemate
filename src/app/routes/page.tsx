@@ -4,6 +4,7 @@ import { db, schema } from "@/db";
 import { findRoutes } from "@/lib/search";
 import { formatFareRange } from "@/lib/fares";
 import { MODE_LABEL, STATUS_LABEL, timeAgo } from "@/lib/reports";
+import { SaveRecentTrip } from "@/components/SaveRecentTrip";
 
 export const dynamic = "force-dynamic";
 
@@ -24,9 +25,11 @@ export default async function RoutesPage({ searchParams }: Props) {
 
   const placeName = (id: string) => places.find((p) => p.id === id)?.name ?? id;
   const matches = findRoutes(from, to, routes);
+  const isKnownTrip = from !== to && places.some((p) => p.id === from) && places.some((p) => p.id === to);
 
   return (
     <>
+      {isKnownTrip && <SaveRecentTrip from={from} to={to} />}
       <h1>{placeName(from)} to {placeName(to)}</h1>
       <p className="lead">
         {matches.length} {matches.length === 1 ? "option" : "options"} found. <Link href="/">Change trip</Link>

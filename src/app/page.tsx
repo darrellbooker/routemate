@@ -1,5 +1,6 @@
 import { asc } from "drizzle-orm";
 import { db, schema } from "@/db";
+import { RecentTrips } from "@/components/RecentTrips";
 
 export const dynamic = "force-dynamic";
 
@@ -32,6 +33,8 @@ export default async function HomePage() {
         </label>
         <button type="submit" className="btn block">Find routes</button>
       </form>
+
+      <RecentTrips placeNames={Object.fromEntries(places.map((p) => [p.id, p.name]))} />
     </>
   );
 }
